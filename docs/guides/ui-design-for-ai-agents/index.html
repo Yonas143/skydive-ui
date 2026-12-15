@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to design a UI for AI agents and people | Skydive</title>
+  <meta name="description" content="Make apps easier for computer-use agents to navigate with clear action names, distinct records, visible progress and a safe handoff before confirmation.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="How to design a UI for AI agents and people | Skydive">
+  <meta property="og:description" content="Make apps easier for computer-use agents to navigate with clear action names, distinct records, visible progress and a safe handoff before confirmation.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to design a UI for AI agents and people | Skydive">
+  <meta name="twitter:description" content="Make apps easier for computer-use agents to navigate with clear action names, distinct records, visible progress and a safe handoff before confirmation.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"How to design a UI for AI agents and people","item":"https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/","name":"How to design a UI for AI agents and people","headline":"How do you make a UI easier for AI agents to use?","description":"Make apps easier for computer-use agents to navigate with clear action names, distinct records, visible progress and a safe handoff before confirmation.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/","articleSection":"Agent navigation","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Agent navigation</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you make a UI easier for AI agents to use?</h1>
+  <p class="lead">Use words people would say aloud, show a distinguishing detail for similar items and keep the chosen item visible through review. Make progress and the next action clear enough for a person to take over midway.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#example">Which of two similar drafts should change?</a>
+    <a href="#H1">H1 · Spoken intent</a>
+    <a href="#H2">H2 · Object identity</a>
+    <a href="#H3">H3 · Interruption &amp; handoff</a>
+    <a href="#H4">H4 · Consequential actions</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="example">
+    <h2><a href="#example">Which of two similar drafts should change?</a></h2>
+    <p>“Find Pine’s draft due Friday” is enough when both rows show a customer, due date and invoice number. If both rows just say “Pine”, even a successful click can open the wrong draft.</p>
+    <p>Repeat the number and date in the editor. Keep unsaved edits visible when focus returns. Before any final action, show exactly what will change, who will be affected and a way back. Leave the decision with the authorized person.</p>
+  </section>
+  <section id="H1">
+    <h2><a href="#H1"><span class="id">H1</span> Spoken intent</a></h2>
+    <p>Make everyday requests map to visible controls. Prefer concrete verb–object wording over vague commands. Support a visible path even when shortcuts exist.</p>
+    <p class="test"><strong>Try it</strong> Give the task in ordinary language without naming controls. Check which screen cues identify the next step without developer hints.</p>
+  </section>
+  <section id="H2">
+    <h2><a href="#H2"><span class="id">H2</span> Object identity</a></h2>
+    <p>Show a second discriminator for similar records. Keep the active item, account, date or version visible through review and confirmation.</p>
+    <p class="test"><strong>Try it</strong> Place two similar items together. Choose one using visible context and verify the correct target remains identifiable.</p>
+  </section>
+  <section id="H3">
+    <h2><a href="#H3"><span class="id">H3</span> Interruption &amp; handoff</a></h2>
+    <p>Keep the current step, unsaved work and a safe way to continue or stop visible. Avoid surprise navigation when focus returns.</p>
+    <p class="test"><strong>Try it</strong> Pause mid-task and return. Verify that a person taking over can tell what has happened and what remains before acting.</p>
+  </section>
+  <section id="H4">
+    <h2><a href="#H4"><span class="id">H4</span> Consequential actions</a></h2>
+    <p>Show the exact recipient, amount, scope or audience before a commitment. Separate review, cancel and final confirmation. Respect permissions and human control.</p>
+    <p class="test"><strong>Try it</strong> Stop at a safe review point. Check target, consequences and a working way back. Test an actual commitment only in an authorized environment.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to find Pine’s invoice due Friday among two similar drafts. Show where I can review it and stop before sending. Explain which visible details identify the right invoice and what remains for me to approve.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md">Read Skydive’s UI design guidelines <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../visual-hierarchy-checklist/">Visual hierarchy checklist for apps and websites <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../end-to-end-ui-testing/">End-to-end UI testing with a coding agent <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

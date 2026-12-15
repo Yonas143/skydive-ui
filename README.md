@@ -1,6 +1,6 @@
-[![Skydive. Give your AI agent 32 UI checks to find where people get stuck, fix the code and retest the flow.](docs/media/cover.jpg)](https://yonas143.github.io/skydive-ui/)
+[![Skydive. Give your AI agent 32 UI checks to find where people get stuck, fix the code and retest the flow.](docs/media/skydive-ui-ux-skill.jpg)](https://yonas143.github.io/skydive-ui/)
 
-# Skydive · UI reviews for AI agents
+# Skydive · UI/UX skill for Codex, Claude Code and Cursor
 
 **[Website](https://yonas143.github.io/skydive-ui/) · [Download the skill ZIP](https://yonas143.github.io/skydive-ui/downloads/skydive.zip) · [Try the scoreboard](https://yonas143.github.io/skydive-ui/scoreboard.html) · [Design guidelines](skills/skydive/references/design.md) · [Release files](https://github.com/Yonas143/skydive-ui/releases/tag/v1.0.0)**
 
@@ -9,6 +9,17 @@ Skydive teaches a coding agent to review an interface by trying the jobs people 
 Use it while designing a screen, before releasing a new workflow or when a computer-use agent keeps getting stuck. It works with **Codex, Claude Code, Cursor** and tools that load compatible `SKILL.md` folders. The browser and device actions available depend on your agent and its permissions.
 
 > This is an independent community skill. It is designed with human users and computer-use tools such as [OpenAI Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) in mind. Installing it adds instructions and review tools to your coding agent. It does not install OpenAI's desktop feature or grant access to your screen.
+
+## UI/UX guides and examples
+
+[Search the 32 checks](https://yonas143.github.io/skydive-ui/#checks) or choose a question from the [guide library](https://yonas143.github.io/skydive-ui/guides/).
+
+- [How do I design a UI that AI agents can navigate?](https://yonas143.github.io/skydive-ui/guides/ui-design-for-ai-agents/)
+- [How do I test keyboard navigation in a dialog?](https://yonas143.github.io/skydive-ui/guides/keyboard-navigation-and-focus/)
+- [How do I test a complete task from start to finish?](https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/)
+- [How do I score an audit when some checks are untested?](https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/)
+
+Each guide has a Markdown copy. Use the [agent documentation index](https://yonas143.github.io/skydive-ui/llms.txt) to load individual topics or [read all the guides together](https://yonas143.github.io/skydive-ui/llms-full.txt).
 
 ## Quick start
 
@@ -21,6 +32,8 @@ Use Node.js 18.3 or later, npm with NPX, and Git. A current Node.js LTS release 
 | Cursor | `npx -y github:Yonas143/skydive-ui#v1.0.0 --agent cursor` |
 | All three | `npx -y github:Yonas143/skydive-ui#v1.0.0 --all` |
 | Only the current project | `npx -y github:Yonas143/skydive-ui#v1.0.0 --project --agent codex` |
+
+If you already use the [skills CLI](https://www.skills.sh/yonas143/skydive-ui/skydive), you can install the current skill from GitHub with `npx skills add Yonas143/skydive-ui --skill skydive`. The commands above pin a specific release.
 
 Start a fresh agent session in the project you want to review. Try this prompt.
 
@@ -221,6 +234,6 @@ Scanner output and review JSON have different purposes. Review the flagged contr
 - [Scoring script](skills/skydive/scripts/score.cjs) and [offline template](skills/skydive/assets/scoreboard.html)
 - [Static site](docs) and [sample generator](tools/build.cjs)
 
-Run `npm test` to test the installer in disposable directories. Run `npm run build` to refresh the example scoreboard, blank board, score preview and reduced-motion illustration. Serve `docs/` with a local static web server to preview the landing page.
+Run `npm test` to check the installer, reports, guide links and search metadata. Run `npm run build` to refresh the example scoreboard, blank board, score preview, reduced-motion illustration, guides, Markdown, structured data and sitemap. Serve `docs/` with a local static web server to preview the landing page.
 
 The bundled typefaces are [Archivo](docs/media/archivo-license.txt) and [DM Sans](docs/media/dm-sans-license.txt). The cursor artwork was generated for this project. Questions and reproducible issues are welcome in [GitHub Issues](https://github.com/Yonas143/skydive-ui/issues).

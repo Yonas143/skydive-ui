@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading states and error recovery UX checklist | Skydive</title>
+  <meta name="description" content="Design useful messages for loading, empty results, failed saves and success. Test whether a draft survives an interruption without creating a duplicate.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="Loading states and error recovery UX checklist | Skydive">
+  <meta property="og:description" content="Design useful messages for loading, empty results, failed saves and success. Test whether a draft survives an interruption without creating a duplicate.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loading states and error recovery UX checklist | Skydive">
+  <meta name="twitter:description" content="Design useful messages for loading, empty results, failed saves and success. Test whether a draft survives an interruption without creating a duplicate.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"Loading states and error recovery UX checklist","item":"https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/","name":"Loading states and error recovery UX checklist","headline":"What should a UI show when a save fails?","description":"Design useful messages for loading, empty results, failed saves and success. Test whether a draft survives an interruption without creating a duplicate.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/feedback-and-error-recovery/","articleSection":"Feedback & recovery","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Feedback &amp; recovery</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>What should a UI show when a save fails?</h1>
+  <p class="lead">Say what happened, what the app kept and how to recover. Preserve the draft. If the server may have saved it before the connection dropped, check the stored result before offering another attempt.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#example">Should the user retry or check the draft?</a>
+    <a href="#G1">G1 · Progress feedback</a>
+    <a href="#G2">G2 · Empty results</a>
+    <a href="#G3">G3 · Success &amp; persistence</a>
+    <a href="#G4">G4 · Failure recovery</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="example">
+    <h2><a href="#example">Should the user retry or check the draft?</a></h2>
+    <p>A confirmed rejection and a lost connection can look identical. If the server rejected the update, show “Draft 1042 was not saved. Your edits are still here.” Offer a retry after the problem clears.</p>
+    <p>If the outcome is unknown, show “We couldn’t confirm the save.” Offer a way to check the current version while preserving the local text. In a test environment, simulate both failures and verify that only one final update is stored.</p>
+  </section>
+  <section id="G1">
+    <h2><a href="#G1"><span class="id">G1</span> Progress feedback</a></h2>
+    <p>Acknowledge activation immediately. Show pending work near the action, provide feedback for slow steps and prevent duplicate commits.</p>
+    <p class="test"><strong>Try it</strong> Delay a response in a disposable test. Check that the pending state is visible and repeat activation cannot duplicate the result.</p>
+  </section>
+  <section id="G2">
+    <h2><a href="#G2"><span class="id">G2</span> Empty results</a></h2>
+    <p>Distinguish an empty collection from no matches, loading and failure. Explain what happened and provide a relevant next step.</p>
+    <p class="test"><strong>Try it</strong> Trigger a no-match or empty state. Read the message and use its recovery action. Check the immediate result.</p>
+  </section>
+  <section id="G3">
+    <h2><a href="#G3"><span class="id">G3</span> Success &amp; persistence</a></h2>
+    <p>Confirm what changed and keep the outcome available after temporary notices disappear. Make saved work easy to find again.</p>
+    <p class="test"><strong>Try it</strong> Verify the intended result by returning to the same item or reopening the app. Check that a save survives reload.</p>
+  </section>
+  <section id="G4">
+    <h2><a href="#G4"><span class="id">G4</span> Failure recovery</a></h2>
+    <p>Keep work intact after a failure. Explain which step failed, whether anything changed, and how to retry or resume safely.</p>
+    <p class="test"><strong>Try it</strong> Simulate a failed save or offline state. Confirm the draft survives and a retry or cancellation leaves a predictable result.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive in the local demo. Delay a save, then simulate a confirmed rejection. Verify that the note survives. Retry once and reopen the same draft to check that the saved note appears exactly once.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md">Read Skydive’s UI design guidelines <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../navigation-and-search-ux/">Navigation, search and filter UX checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../end-to-end-ui-testing/">End-to-end UI testing with a coding agent <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

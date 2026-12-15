@@ -1,7 +1,7 @@
 {
   "name": "skydive-ui-skill",
   "version": "1.0.0",
-  "description": "Install the Skydive UI review skill for AI coding agents. Test visible workflows, spot blockers and build an interactive 32-check scoreboard.",
+  "description": "Skydive is a UI/UX skill for Codex, Claude Code and Cursor. Test real tasks, review 32 design checks and track fixes with an interactive scoreboard.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -16,7 +16,12 @@
     "codex",
     "claude-code",
     "cursor",
-    "skydive"
+    "skydive",
+    "ui-ux",
+    "ui-audit",
+    "design-guidelines",
+    "playwright",
+    "end-to-end-testing"
   ],
   "bin": {
     "skydive-ui": "bin/skydive-ui.cjs"

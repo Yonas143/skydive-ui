@@ -3,22 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skydive — UI reviews for AI agents</title>
-  <meta name="description" content="Give your coding agent 32 practical UI checks, real task tests and an editable scoreboard. Install Skydive with NPX for Codex, Claude Code or Cursor, or grab the skill ZIP.">
-  <meta name="theme-color" content="#f5f4fb">
+  <title>Skydive UI/UX Skill for Codex, Claude Code &amp; Cursor</title>
+  <meta name="description" content="Audit websites and apps with Skydive, a free UI/UX skill for AI coding agents. Test 32 design checks, find broken flows and track fixes on an interactive scoreboard.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://yonas143.github.io/skydive-ui/">
-  <meta property="og:title" content="Skydive — UI reviews for AI agents">
-  <meta property="og:description" content="Find out where people get stuck. Test real tasks, fix the code and score the results.">
-  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/cover.jpg">
+  <link rel="alternate" type="text/markdown" title="Skydive overview in Markdown" href="./index.md">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <meta property="og:title" content="Skydive · A UI/UX skill for AI coding agents">
+  <meta property="og:description" content="Test a real task, find the step that fails and retest your fix. Includes 32 design checks and an interactive scoreboard.">
+  <meta property="og:site_name" content="Skydive UI">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Skydive UI/UX skill and five illustrated design checks for AI navigation">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="./media/mark.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="./media/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./media/sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./site.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./site.js?v=2" defer></script>
+  <!--SCHEMA-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yonas143.github.io/skydive-ui/#website",
+      "name": "Skydive UI",
+      "url": "https://yonas143.github.io/skydive-ui/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://yonas143.github.io/skydive-ui/#skill",
+      "name": "Skydive",
+      "alternateName": "Skydive UI/UX Skill",
+      "url": "https://yonas143.github.io/skydive-ui/",
+      "sameAs": "https://github.com/Yonas143/skydive-ui",
+      "description": "Skydive is an independent UI/UX review skill for Codex, Claude Code and Cursor. It helps an AI coding agent test real tasks, identify design issues, suggest fixes and retest changes using 32 checks and an interactive scoreboard.",
+      "softwareVersion": "1.0.0",
+      "author": {
+        "@type": "Person",
+        "name": "Yonas143",
+        "url": "https://github.com/Yonas143"
+      },
+      "image": "https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg",
+      "applicationCategory": "DeveloperApplication",
+      "downloadUrl": "https://yonas143.github.io/skydive-ui/downloads/skydive.zip",
+      "installUrl": "https://yonas143.github.io/skydive-ui/#install",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://yonas143.github.io/skydive-ui/#faq",
+      "url": "https://yonas143.github.io/skydive-ui/#faq",
+      "name": "Common questions about Skydive",
+      "isPartOf": {
+        "@id": "https://yonas143.github.io/skydive-ui/#website"
+      },
+      "about": {
+        "@id": "https://yonas143.github.io/skydive-ui/#skill"
+      },
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Skydive UI/UX skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Skydive is a free skill for Codex, Claude Code and Cursor. It gives your coding agent 32 design checks, a browser scanner and a scoreboard for auditing websites and apps. It helps the agent suggest code changes and retest the parts you ask it to fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run a UI/UX audit with an AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the skill, open your project in a fresh agent session and give it a task to try. For example, ask it to find an order and edit a delivery note with demo data. Request the failing step, a suggested fix and a repeatable test for each issue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the Skydive app from OpenAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is an independent community skill. It helps you design interfaces for people, OpenAI’s Skydive and other computer-use agents. It does not install or control OpenAI’s desktop feature. A browser test cannot certify performance in Skydive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it on an app or a screenshot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your agent can review a running web app, inspect an accessible native app or evaluate layouts from screenshots. Static images only support visual findings. Keyboard access and saved changes need a running interface."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need Playwright?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the optional browser scanner requires Playwright 1.51 or newer and Chromium. Your agent can also inspect the available browser or device directly. The HTML scoreboard runs offline in a browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Skydive upload my project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The installer copies files locally. The renderer has no network dependency. A browser scan loads the pages you specify and their normal resources. Your coding agent uses its own permissions and data settings. Review exported reports before sharing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update or remove it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Locate the skill folder shown in the installer above. To remove it, move that folder out of the skills directory. For an update, keep your existing copy as a backup and run the installer for the new release. Start a new session to pick up the change."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!--END-SCHEMA-->
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 40 32"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></symbol>
@@ -30,95 +150,104 @@
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-  <symbol id="asterisk" viewBox="0 0 40 40"><path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28m0-28.28L5.86 34.14" stroke-width="6.6" stroke="currentColor"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.75"/><path d="m16 16 6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
-<div class="opening" id="top">
-  <div class="sky" aria-hidden="true"></div>
-  <header class="frame">
-    <a href="#top" class="brand" aria-label="Skydive home"><svg aria-hidden="true"><use href="#logo"/></svg>Skydive</a>
-    <nav id="navigation" aria-label="Main">
-      <a href="#how">How it works</a><a href="#scoreboard">Scoreboard</a><a href="#install">Install</a><a href="#faq">FAQ</a>
-    </nav>
-    <div class="head-actions">
-      <a class="git" href="https://github.com/Yonas143/skydive-ui"><svg class="ic" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
-      <a href="#install" class="pill ink compact">Get Skydive <svg aria-hidden="true" class="ic"><use href="#se"/></svg></a>
-      <button class="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
-    </div>
-  </header>
-  <div id="main" class="frame hero">
-    <div class="hero-copy">
-      <div class="mono intro"><i class="status"></i>UI review skill <span class="release">v1.0.0</span></div>
-      <h1>Skydive<svg aria-hidden="true" class="star"><use href="#asterisk"/></svg></h1>
-      <p>Give your AI agent 32 UI checks to find where people get stuck, fix the code, and retest the flow.</p>
-      <div class="action-row">
-        <a class="pill ink" href="#install">Install with NPX <svg class="ic" aria-hidden="true"><use href="#se"/></svg></a>
-        <a class="pill light" href="./downloads/skydive.zip" download>Download ZIP <svg class="ic" aria-hidden="true"><use href="#download"/></svg></a>
+<header class="frame">
+  <a href="#top" class="brand" aria-label="Skydive home"><svg aria-hidden="true"><use href="#logo"/></svg>Skydive</a>
+  <nav id="navigation" aria-label="Main">
+    <a href="#checks"><svg class="ic" aria-hidden="true"><use href="#search"/></svg> Explore checks</a>
+    <a href="#how">How it works</a>
+    <details class="resources"><summary>Resources <svg class="ic" aria-hidden="true"><use href="#chev"/></svg></summary><div>
+      <a href="./guides/">UI/UX guides</a><a href="#scoreboard">Scoreboard</a><a href="#install">Installation</a><a href="#faq">FAQ</a>
+    </div></details>
+  </nav>
+  <div class="head-actions">
+    <a class="git" href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+    <a href="./downloads/skydive.zip" class="pill" download aria-label="Download Skydive ZIP">Download</a>
+    <button class="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <h1>Make your app easy<br>for AI to <span>use<svg aria-hidden="true" viewBox="0 0 160 18" preserveAspectRatio="none"><path d="M4 14Q64 -2 154 9" stroke="currentColor" fill="none" stroke-width="7" stroke-linecap="round" pathLength="1"/></svg></span>.</h1>
+    <p>Give your AI agent 32 UI/UX checks to spot friction,<br> fix the code and retest real tasks.</p>
+    <a class="launch" href="#install">Install Skydive<span><svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span></a>
+    <div><a class="secondary" href="./scoreboard.html">Try the interactive scoreboard <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+  </div>
+  <div class="fan-wrap"><div class="fan" role="group" aria-label="Featured UI design guides">
+    <!--FAN-->
+      <a class="card" style="--i:-2;--a:2" href="./guides/navigation-and-search-ux/">
+        <strong>Navigation<small aria-hidden="true">01</small></strong>
+        <img src="./media/ui-navigation.svg" width="132" height="132" alt="">
+        <span>Explore <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+      <a class="card" style="--i:-1;--a:1" href="./guides/accessible-buttons-and-forms/">
+        <strong>Controls<small aria-hidden="true">02</small></strong>
+        <img src="./media/form-controls.svg" width="132" height="132" alt="">
+        <span>Explore <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+      <a class="card" style="--i:0;--a:0" href="./guides/visual-hierarchy-checklist/">
+        <strong>Design<small aria-hidden="true">03</small></strong>
+        <img src="./media/visual-design.svg" width="132" height="132" alt="">
+        <span>Explore <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+      <a class="card" style="--i:1;--a:1" href="./guides/keyboard-navigation-and-focus/">
+        <strong>Keyboard<small aria-hidden="true">04</small></strong>
+        <img src="./media/keyboard-navigation.svg" width="132" height="132" alt="">
+        <span>Explore <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+      <a class="card" style="--i:2;--a:2" href="./guides/feedback-and-error-recovery/">
+        <strong>Feedback<small aria-hidden="true">05</small></strong>
+        <img src="./media/user-feedback.svg" width="132" height="132" alt="">
+        <span>Explore <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+    <!--END-FAN-->
+  </div></div>
+  <section class="directory" id="checks">
+    <div class="frame section">
+      <div class="heading"><h2>Explore the checks</h2>
+        <label class="search"><svg class="ic" aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" placeholder="Search 32 UI/UX checks" aria-label="Search UI and UX checks"></label>
       </div>
+      <p id="count" role="status"></p>
+      <div class="checks"><!--CHECKS-->
+      <article><h3><a href="./guides/visual-hierarchy-checklist/">Visual hierarchy <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="A1" data-terms="Name the current view in the words someone would use to request it. Keep the active workspace or account visible when it changes the meaning of an action. Cover the browser chrome. Can you tell where you are and what you can do?"><a href="./guides/visual-hierarchy-checklist/#A1"><small>A1</small>Screen purpose</a></li><li data-check="A2" data-terms="Give the main action the strongest emphasis in its group. Use a quieter style for alternatives and separate destructive actions. Point to the next action on the first screen and in each dialog. Check for two equally prominent choices with different effects."><a href="./guides/visual-hierarchy-checklist/#A2"><small>A2</small>Primary action</a></li><li data-check="A3" data-terms="Group related controls with their heading or object. Use more space between groups than within one. Keep row actions visually attached to their row. Look at a dense list or form. Match every value and action to its owner without relying on its position alone."><a href="./guides/visual-hierarchy-checklist/#A3"><small>A3</small>Content grouping</a></li><li data-check="A4" data-terms="Use the same visual treatment and words for the same behavior across screens. Reserve links for navigation and buttons for actions where the platform supports it. Compare two screens. Check repeated actions, secondary links, disabled states and icon meaning."><a href="./guides/visual-hierarchy-checklist/#A4"><small>A4</small>Consistent components</a></li></ul></article>
+      <article><h3><a href="./guides/typography-and-color-contrast/">Type &amp; color <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="B1" data-terms="Use a clear type scale to separate titles, section labels, body copy and metadata. Align columns of numbers and retain meaningful units. Read the screen at its normal size. Check whether labels, supporting copy and key values are distinguishable without zoom."><a href="./guides/typography-and-color-contrast/#B1"><small>B1</small>Reading order</a></li><li data-check="B2" data-terms="Keep functional text readable on the actual background, including muted descriptions, placeholders and image overlays. Check each theme in scope. Measure representative foreground and background pairs, including their opacity. Compare unrounded ratios with the applicable thresholds."><a href="./guides/typography-and-color-contrast/#B2"><small>B2</small>Text contrast</a></li><li data-check="B3" data-terms="Use a checkmark, border, icon or words when color conveys selection, validation or status. Give required shape and state cues enough contrast. Remove hue mentally or in a grayscale view. Verify the selected item and any error, and measure necessary boundaries against adjacent colors."><a href="./guides/typography-and-color-contrast/#B3"><small>B3</small>State cues</a></li><li data-check="B4" data-terms="Allow labels and messages to wrap as text grows. Avoid fixed-height text boxes and cropped numbers. Use the platform's scalable text styles. Try 200% text size on the web or a large native text setting. Check wrapping, overlap, clipped descenders and access to actions."><a href="./guides/typography-and-color-contrast/#B4"><small>B4</small>Text scaling</a></li></ul></article>
+      <article><h3><a href="./guides/responsive-layout-and-spacing/">Layout &amp; spacing <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="C1" data-terms="Align headings, fields, rows and actions to common edges. Use a small spacing scale. Keep repeated card dimensions predictable without hiding content. Compare two adjacent groups and a repeated row. Check gutters, baselines, label-to-control spacing and accidental gaps."><a href="./guides/responsive-layout-and-spacing/#C1"><small>C1</small>Alignment</a></li><li data-check="C2" data-terms="Reflow around the content. Let toolbars wrap or expose an obvious overflow menu. Preserve the main task when a sidebar collapses. Compare wide and narrow windows. Look for page-wide sideways scrolling, cut-off labels, unreachable columns and missing actions."><a href="./guides/responsive-layout-and-spacing/#C2"><small>C2</small>Responsive layout</a></li><li data-check="C3" data-terms="Give frequent controls an adequate hit area and space from competing actions. Enlarge the hit area around a small icon without distorting it. Inspect the clickable rectangle and neighboring targets. Check the whole label, spacing and exceptions before flagging a size issue."><a href="./guides/responsive-layout-and-spacing/#C3"><small>C3</small>Target spacing</a></li><li data-check="C4" data-terms="Keep actions stable as data arrives. Reserve space for images and banners. Avoid covering controls with sticky UI, floating tools or the on-screen keyboard. Scroll and resize during a delayed load. Check the last field and action, reduced motion and whether a target moves under the pointer."><a href="./guides/responsive-layout-and-spacing/#C4"><small>C4</small>Obstruction &amp; motion</a></li></ul></article>
+      <article><h3><a href="./guides/navigation-and-search-ux/">Navigation &amp; search <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="D1" data-terms="Use familiar destination names, consistent navigation and a visible path to the main task. Offer recent items or direct links when they remove a detour. From the normal entry point, locate the requested screen without a click recipe. Record detours and any reliance on hidden menus."><a href="./guides/navigation-and-search-ux/#D1"><small>D1</small>Find the destination</a></li><li data-check="D2" data-terms="Support the identifiers people actually use. Show active filters, the current query and a way to broaden a narrow result. Search for a known item, apply a filter and check the matching results, selected controls and available reset."><a href="./guides/navigation-and-search-ux/#D2"><small>D2</small>Search &amp; filtering</a></li><li data-check="D3" data-terms="Use one source of truth for filters and navigation. Keep visible results consistent with saved views, URL state and history. Combine a filter and a query. Reset, reload or reopen, and check that the cleared condition stays cleared."><a href="./guides/navigation-and-search-ux/#D3"><small>D3</small>Reset &amp; restoration</a></li><li data-check="D4" data-terms="Keep context when moving between list and detail. Offer shortcuts or batch actions for repeated work when useful, while preserving review. Open two items in sequence. Count actions, retries and re-entry of previous information. Check whether returning loses the user's place."><a href="./guides/navigation-and-search-ux/#D4"><small>D4</small>Repeat tasks</a></li></ul></article>
+      <article><h3><a href="./guides/accessible-buttons-and-forms/">Controls &amp; forms <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="E1" data-terms="Give controls clear, speakable names that include their visible words. Give icon buttons an accessible name and make unfamiliar actions visible as text. Compare the visible label with the platform name. Find each control by role and name, including controls that appear after typing."><a href="./guides/accessible-buttons-and-forms/#E1"><small>E1</small>Action names</a></li><li data-check="E2" data-terms="Keep labels visible after entry. Show units, constraints and required choices near the field. Provide programmatic associations and appropriate input types. Fill representative fields. Check that you can still identify the meaning of each value and that its name matches the visible label."><a href="./guides/accessible-buttons-and-forms/#E2"><small>E2</small>Field labels</a></li><li data-check="E3" data-terms="Describe errors beside their fields, identify the first problem and preserve valid input. Explain how to proceed when an action is unavailable. Submit safe invalid data in a test environment. Check the error, focus, retained values and successful correction."><a href="./guides/accessible-buttons-and-forms/#E3"><small>E3</small>Correction &amp; retry</a></li><li data-check="E4" data-terms="Allow typing, paste and autofill where appropriate. Provide an accessible alternative to custom gestures, dragging and hover-only interactions. Complete the same step without precise pointing. Check conventional input behavior or the equivalent platform command."><a href="./guides/accessible-buttons-and-forms/#E4"><small>E4</small>Input alternatives</a></li></ul></article>
+      <article><h3><a href="./guides/keyboard-navigation-and-focus/">Keyboard &amp; focus <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="F1" data-terms="Give the focused element a strong, unobscured indicator. Distinguish focus from selection. Preserve native focus styling unless there is an effective replacement. Use Tab without a mouse. Locate focus at each stop, including links, icon controls and fields under sticky bars."><a href="./guides/keyboard-navigation-and-focus/#F1"><small>F1</small>Visible focus</a></li><li data-check="F2" data-terms="Follow a logical focus order. Use platform roles with standard Enter, Space and arrow behavior. Keep unrelated background controls out of the active route. Move forward and backward through a screen and activate controls using the keyboard. Check composite widgets using the expected keys."><a href="./guides/keyboard-navigation-and-focus/#F2"><small>F2</small>Traversal &amp; activation</a></li><li data-check="F3" data-terms="Name the dialog from its heading, move focus into it, contain modal navigation and restore focus to the opener on dismissal. Open the modal, press Tab and Shift+Tab, then Escape if supported. Check where focus lands each time."><a href="./guides/keyboard-navigation-and-focus/#F3"><small>F3</small>Dialog focus</a></li><li data-check="F4" data-terms="Expose selected, expanded, checked, busy and disabled state consistently to people and accessibility tools. Use native state where possible. Change a selection or open a menu. Compare visual changes with the exposed role and state before and after."><a href="./guides/keyboard-navigation-and-focus/#F4"><small>F4</small>Control state</a></li></ul></article>
+      <article><h3><a href="./guides/feedback-and-error-recovery/">Feedback &amp; recovery <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="G1" data-terms="Acknowledge activation immediately. Show pending work near the action, provide feedback for slow steps and prevent duplicate commits. Delay a response in a disposable test. Check that the pending state is visible and repeat activation cannot duplicate the result."><a href="./guides/feedback-and-error-recovery/#G1"><small>G1</small>Progress feedback</a></li><li data-check="G2" data-terms="Distinguish an empty collection from no matches, loading and failure. Explain what happened and provide a relevant next step. Trigger a no-match or empty state. Read the message and use its recovery action. Check the immediate result."><a href="./guides/feedback-and-error-recovery/#G2"><small>G2</small>Empty results</a></li><li data-check="G3" data-terms="Confirm what changed and keep the outcome available after temporary notices disappear. Make saved work easy to find again. Verify the intended result by returning to the same item or reopening the app. Check that a save survives reload."><a href="./guides/feedback-and-error-recovery/#G3"><small>G3</small>Success &amp; persistence</a></li><li data-check="G4" data-terms="Keep work intact after a failure. Explain which step failed, whether anything changed, and how to retry or resume safely. Simulate a failed save or offline state. Confirm the draft survives and a retry or cancellation leaves a predictable result."><a href="./guides/feedback-and-error-recovery/#G4"><small>G4</small>Failure recovery</a></li></ul></article>
+      <article><h3><a href="./guides/ui-design-for-ai-agents/">Agent navigation <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></h3><ul><li data-check="H1" data-terms="Make everyday requests map to visible controls. Prefer concrete verb–object wording over vague commands. Support a visible path even when shortcuts exist. Give the task in ordinary language without naming controls. Check which screen cues identify the next step without developer hints."><a href="./guides/ui-design-for-ai-agents/#H1"><small>H1</small>Spoken intent</a></li><li data-check="H2" data-terms="Show a second discriminator for similar records. Keep the active item, account, date or version visible through review and confirmation. Place two similar items together. Choose one using visible context and verify the correct target remains identifiable."><a href="./guides/ui-design-for-ai-agents/#H2"><small>H2</small>Object identity</a></li><li data-check="H3" data-terms="Keep the current step, unsaved work and a safe way to continue or stop visible. Avoid surprise navigation when focus returns. Pause mid-task and return. Verify that a person taking over can tell what has happened and what remains before acting."><a href="./guides/ui-design-for-ai-agents/#H3"><small>H3</small>Interruption &amp; handoff</a></li><li data-check="H4" data-terms="Show the exact recipient, amount, scope or audience before a commitment. Separate review, cancel and final confirmation. Respect permissions and human control. Stop at a safe review point. Check target, consequences and a working way back. Test an actual commitment only in an authorized environment."><a href="./guides/ui-design-for-ai-agents/#H4"><small>H4</small>Consequential actions</a></li></ul></article>
+      <!--END-CHECKS--></div>
+      <p class="no-match" hidden>No checks match your search. <button>Clear search</button></p>
+      <a href="./guides/" class="pill">Read all UI/UX guides <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
     </div>
-    <div class="art" aria-hidden="true">
-      <div class="grid"></div>
-      <div class="shadow"></div>
-      <div class="art-track">
-        <svg viewBox="0 0 720 720" class="orbit" fill="none">
-          <g transform="rotate(-27 360 360)">
-            <ellipse rx="385" ry="141" cx="360" cy="360"/>
-            <circle r="5" cx="131" cy="473" class="planet"/>
-            <circle r="3.5" cx="654" cy="269" class="planet"/>
-          </g>
-        </svg>
-        <div class="float">
-          <picture>
-            <source type="image/avif" srcset="./media/cursor-640.avif 640w, ./media/cursor-1050.avif 1050w" sizes="(max-width:690px) 66vw, (min-width:1780px) 700px, 40vw">
-            <img src="./media/cursor-640.webp" srcset="./media/cursor-640.webp 640w, ./media/cursor-1050.webp 1050w" sizes="(max-width:690px) 66vw, (min-width:1780px) 700px, 40vw" width="1050" height="1050" alt="" fetchpriority="high">
-          </picture>
-        </div>
-        <svg viewBox="0 0 720 720" class="orbit front" fill="none">
-          <g transform="rotate(-27 360 360)">
-            <path d="M-25 360a385 141 0 0 0 770 0"/>
-            <circle r="5" cx="131" cy="473" class="planet"/>
-            <circle r="6" cx="683" cy="437" class="planet lime"/>
-          </g>
-        </svg>
-      </div>
-      <span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span><span class="cross c4"></span>
-    </div>
-  </div>
-  <div class="frame horizon">
-    <a class="micro" href="#how"><span class="round"><svg aria-hidden="true" class="ic"><use href="#down"/></svg></span>Scroll to explore</a>
-    <div class="compat"><span>Works with</span> Codex <i></i> Claude Code <i></i> Cursor</div>
-    <button class="micro" id="motion"><span class="round play"><i></i></span><span id="motionText">Pause motion</span></button>
-  </div>
-</div>
-<main>
-<section id="how" class="frame section">
-  <div class="section-label mono"><span>01 / How it works</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
-  <div class="heading reveal"><h2>Where do users<br>get <em>stuck?</em></h2>
-    <p>“Clear the search” sounds simple. But can someone find the right control by name, reach it with a keyboard, and tell what changed? Skydive gives your coding agent a way to test all three.</p>
-  </div>
-  <div class="walkthrough">
-    <div class="demo"><img id="demo" src="./media/audit-static.svg" alt="Illustration of a search button gaining a clear name so that it can be found and retested." loading="lazy"></div>
-    <ol class="steps">
+  </section>
+  <section id="how" class="dark">
+    <div class="section frame">
+      <div class="heading"><h2>How Skydive works</h2><a href="./guides/end-to-end-ui-testing/" class="line-link">End-to-end testing guide <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+      <div class="walkthrough">
+        <div class="demo"><img id="demo" src="./media/audit-static.svg" alt="A search button gains the accessible name Clear search so it can be found and retested." loading="lazy" width="1080" height="480"><button id="motion"><span id="motionText">Play motion</span></button></div>
+        <ol class="steps">
       <li><span>01</span><div><h3>Start with a task</h3><p>Point your agent at a project, URL or app. Describe the outcome and let it find the route through the visible UI.</p></div></li>
       <li><span>02</span><div><h3>See what failed</h3><p>Get the failing step, its impact and a suggested fix. With source access, the agent can trace the issue to a component.</p></div></li>
       <li><span>03</span><div><h3>Fix and replay</h3><p>Ask for a change when you’re ready. The agent repeats the task, checks nearby flows and records what still needs testing.</p></div></li>
     </ol>
-  </div>
-  <a href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md" class="line-link">Read the UI design guidelines <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
-</section>
-<section class="dark" id="scoreboard">
- <div class="frame section">
-  <div class="section-label mono"><span>02 / Scoreboard</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
-  <div class="heading reveal"><h2>One score.<br><em>All the evidence.</em></h2><p>Explore eight areas of the interface. Each check includes a guideline and a way to test it. A blocked task goes straight to the top, whatever the total score.</p></div>
-  <div class="exhibit">
-    <div class="explain">
-      <div class="mono"><i class="status"></i>Illustrative review</div>
-      <h3>Atlas invoice editor</h3>
-      <p>Try the interactive report. Open a finding, edit its result and see how the score changes. Export a copy to keep your edits.</p>
-      <a class="pill acid" href="./scoreboard.html">Open sample report <svg aria-hidden="true" class="ic"><use href="#ne"/></svg></a>
-      <a href="./blank.html" class="line-link">Start a blank review <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
     </div>
-    <div class="preview" aria-label="Sample review scores">
-      <!--SCORE-->
+  </section>
+  <section id="scoreboard">
+    <div class="frame section">
+     <div class="exhibit">
+      <div class="explain">
+        <h2>See the UI/UX scoreboard</h2>
+        <p>Try a sample review of the Atlas invoice editor. Open a finding, change its result and watch the score update. Every blocked task stays visible, even with a high score.</p>
+        <a class="pill" href="./scoreboard.html">Open sample report <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+        <a href="./blank.html" class="line-link">Start a blank review <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
+      <div class="preview" role="group" aria-label="Sample review scores">
+        <!--SCORE-->
 <div class="topscore"><strong>79<small> / 100</small></strong><span>24 of 31 checks reviewed<br><b>1 blocker</b></span></div>
 <div class="chart"><span>Visual hierarchy <small>4/4</small></span><div class="bar"><i class="" style="--n:88%"></i></div><b>88</b></div>
 <div class="chart"><span>Type &amp; color <small>3/4</small></span><div class="bar"><i class="" style="--n:83%"></i></div><b>83</b></div>
@@ -129,15 +258,16 @@
 <div class="chart"><span>Feedback &amp; recovery <small>3/4</small></span><div class="bar"><i class="" style="--n:83%"></i></div><b>83</b></div>
 <div class="chart"><span>Agent navigation <small>2/3</small></span><div class="bar"><i class="" style="--n:100%"></i></div><b>100</b></div>
 <!--END-SCORE-->
+      </div>
+     </div>
+     <p class="score-note">A pass earns one point, friction earns half a point and a failure earns zero. The score reflects reviewed checks only. <a href="./guides/ui-ux-audit-scoreboard/">How scoring works <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
-  </div>
-  <div class="score-note"><b>How scoring works</b><p>Pass earns 1 point, friction earns ½ and failure earns 0. Points are averaged over reviewed checks and scaled to 100. Untested checks stay visible in coverage. Every exclusion needs a reason.</p></div>
- </div>
-</section>
-<section id="install" class="section frame">
-  <div class="section-label mono"><span>03 / Installation</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
-  <div class="heading reveal"><h2>Get <em>Skydive.</em></h2><p>Use NPX with Node.js 18.3 or newer and Git, or download the skill folder. The installer runs locally and leaves existing files untouched.</p></div>
-  <div class="installer">
+  </section>
+  <section id="install">
+   <div class="frame section">
+    <div class="heading"><h2>Install Skydive</h2><a href="./guides/install-skydive-ui-ux-skill/" class="line-link">Installation guide <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+    <p>Use NPX with Node.js 18.3 or newer and Git, or download the skill folder.</p>
+    <div class="installer">
     <div>
       <h3><span>01</span> Choose your agent</h3>
       <div class="radios" id="agents" role="group" aria-label="Agent">
@@ -157,26 +287,31 @@
     </div>
   </div>
   <div class="manual"><h3>Prefer a direct download?</h3><p>Unzip the archive and move the <code>skydive</code> folder into your agent’s <code>skills</code> directory. Check that <code>SKILL.md</code> sits directly inside <code>skydive</code>.</p><a class="pill light" href="./downloads/skydive.zip" download>Download ZIP <svg class="ic" aria-hidden="true"><use href="#download"/></svg></a></div>
-</section>
-<section id="faq" class="frame section">
-  <div class="section-label mono"><span>04 / FAQ</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
-  <div class="questions">
-    <h2>Good to<br><em>know.</em></h2>
-    <div>
-      <details><summary>What am I installing?</summary><p>A set of instructions, UI guidelines, 32 checks and two local scripts for your coding agent. The installer copies them to your chosen skills folder. It has no runtime dependencies and does not change your app.</p></details>
-      <details><summary>Is this the Skydive app from OpenAI?</summary><p>This is an independent community skill. It helps you design interfaces for people, OpenAI’s Skydive and other computer-use agents. It does not install or control OpenAI’s desktop feature. A browser test cannot certify performance in Skydive.</p></details>
+
+   </div>
+  </section>
+  <section id="faq" class="frame section">
+    <div class="questions">
+      <div><h2>Common<br> questions</h2><a class="line-link" href="./guides/ui-design-for-ai-agents/">Designing for AI agents <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a></div>
+      <div>
+        <details><summary>What is the Skydive UI/UX skill?</summary><p>Skydive is a free skill for Codex, Claude Code and Cursor. It gives your coding agent 32 design checks, a browser scanner and a scoreboard for auditing websites and apps. It helps the agent suggest code changes and retest the parts you ask it to fix.</p></details>
+        <details><summary>How do I run a UI/UX audit with an AI agent?</summary><p>Install the skill, open your project in a fresh agent session and give it a task to try. For example, ask it to find an order and edit a delivery note with demo data. Request the failing step, a suggested fix and a repeatable test for each issue.</p></details>
+        <details><summary>Is this the Skydive app from OpenAI?</summary><p>This is an independent community skill. It helps you design interfaces for people, OpenAI’s Skydive and other computer-use agents. It does not install or control OpenAI’s desktop feature. A browser test cannot certify performance in Skydive.</p></details>
       <details><summary>Can I use it on an app or a screenshot?</summary><p>Yes. Your agent can review a running web app, inspect an accessible native app or evaluate layouts from screenshots. Static images only support visual findings. Keyboard access and saved changes need a running interface.</p></details>
       <details><summary>Do I need Playwright?</summary><p>Only the optional browser scanner requires Playwright 1.51 or newer and Chromium. Your agent can also inspect the available browser or device directly. The HTML scoreboard runs offline in a browser.</p></details>
       <details><summary>Does Skydive upload my project?</summary><p>The installer copies files locally. The renderer has no network dependency. A browser scan loads the pages you specify and their normal resources. Your coding agent uses its own permissions and data settings. Review exported reports before sharing.</p></details>
       <details><summary>How do I update or remove it?</summary><p>Locate the skill folder shown in the installer above. To remove it, move that folder out of the skills directory. For an update, keep your existing copy as a backup and run the installer for the new release. Start a new session to pick up the change.</p></details>
+
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 </main>
 <footer>
   <div class="frame">
-    <div class="outro"><a href="#top" aria-label="Skydive, back to top">Skydive<svg aria-hidden="true"><use href="#asterisk"/></svg></a></div>
-    <div class="end"><span>Independent skill by <a href="https://github.com/Yonas143">Yonas143</a></span><a href="https://github.com/Yonas143/skydive-ui">GitHub ↗</a><a href="https://github.com/Yonas143/skydive-ui/releases/tag/v1.0.0">Release ↗</a><a href="./downloads/skydive.zip" download>Download ZIP ↓</a><a href="#top">Back to top ↑</a></div>
+    <a href="#top" class="brand" aria-label="Skydive home"><svg aria-hidden="true"><use href="#logo"/></svg>Skydive</a>
+    <span>Independent skill by <a href="https://github.com/Yonas143">Yonas143</a></span>
+    <a href="./guides/">Guides</a><a href="./llms.txt">LLMs.txt</a><a href="https://github.com/Yonas143/skydive-ui/releases/tag/v1.0.0">Releases</a>
+    <a href="https://github.com/Yonas143/skydive-ui"><svg class="ic" aria-hidden="true"><use href="#github"/></svg> Star on GitHub</a>
   </div>
 </footer>
 </body></html>

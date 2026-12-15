@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation, search and filter UX checklist | Skydive</title>
+  <meta name="description" content="Test search, active filters, Back navigation and reset behavior. Catch filters that silently return after a page reload or an app restart.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="Navigation, search and filter UX checklist | Skydive">
+  <meta property="og:description" content="Test search, active filters, Back navigation and reset behavior. Catch filters that silently return after a page reload or an app restart.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Navigation, search and filter UX checklist | Skydive">
+  <meta name="twitter:description" content="Test search, active filters, Back navigation and reset behavior. Catch filters that silently return after a page reload or an app restart.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"Navigation, search and filter UX checklist","item":"https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/","name":"Navigation, search and filter UX checklist","headline":"How do you test search and filter behavior?","description":"Test search, active filters, Back navigation and reset behavior. Catch filters that silently return after a page reload or an app restart.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/navigation-and-search-ux/","articleSection":"Navigation & search","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Navigation &amp; search</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you test search and filter behavior?</h1>
+  <p class="lead">Combine a query with a filter. Clear the query and check which filter remains. Reset everything, reload the view and compare the controls with the results. Finally, return from an item and check where you land.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#example">Why does a cleared filter come back?</a>
+    <a href="#D1">D1 · Find the destination</a>
+    <a href="#D2">D2 · Search &amp; filtering</a>
+    <a href="#D3">D3 · Reset &amp; restoration</a>
+    <a href="#D4">D4 · Repeat tasks</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="example">
+    <h2><a href="#example">Why does a cleared filter come back?</a></h2>
+    <p>Search for “Pine” and select “Draft”. After “Reset all”, the search field is empty and the full list is visible, but the address still includes the Draft filter. Reopening that link brings the filter back.</p>
+    <p>Derive the selected controls and results from the same state. Update the saved view or URL on reset. Verify that “Clear search” keeps Draft selected, “Reset all” removes both conditions and opening the reset link shows the full list.</p>
+  </section>
+  <section id="D1">
+    <h2><a href="#D1"><span class="id">D1</span> Find the destination</a></h2>
+    <p>Use familiar destination names, consistent navigation and a visible path to the main task. Offer recent items or direct links when they remove a detour.</p>
+    <p class="test"><strong>Try it</strong> From the normal entry point, locate the requested screen without a click recipe. Record detours and any reliance on hidden menus.</p>
+  </section>
+  <section id="D2">
+    <h2><a href="#D2"><span class="id">D2</span> Search &amp; filtering</a></h2>
+    <p>Support the identifiers people actually use. Show active filters, the current query and a way to broaden a narrow result.</p>
+    <p class="test"><strong>Try it</strong> Search for a known item, apply a filter and check the matching results, selected controls and available reset.</p>
+  </section>
+  <section id="D3">
+    <h2><a href="#D3"><span class="id">D3</span> Reset &amp; restoration</a></h2>
+    <p>Use one source of truth for filters and navigation. Keep visible results consistent with saved views, URL state and history.</p>
+    <p class="test"><strong>Try it</strong> Combine a filter and a query. Reset, reload or reopen, and check that the cleared condition stays cleared.</p>
+  </section>
+  <section id="D4">
+    <h2><a href="#D4"><span class="id">D4</span> Repeat tasks</a></h2>
+    <p>Keep context when moving between list and detail. Offer shortcuts or batch actions for repeated work when useful, while preserving review.</p>
+    <p class="test"><strong>Try it</strong> Open two items in sequence. Count actions, retries and re-entry of previous information. Check whether returning loses the user's place.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to find two draft invoices for Pine in the demo app. Open the first, go back and find the second. Count any repeated work. Reset all filters and verify the result after a reload.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md">Read Skydive’s UI design guidelines <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../accessible-buttons-and-forms/">Accessible buttons and form labels checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../feedback-and-error-recovery/">Loading states and error recovery UX checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

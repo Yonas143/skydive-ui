@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>End-to-end UI testing with a coding agent | Skydive</title>
+  <meta name="description" content="Give your coding agent a realistic task, test keyboard and recovery paths, then verify the outcome after reload. Includes a Playwright regression test example.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="End-to-end UI testing with a coding agent | Skydive">
+  <meta property="og:description" content="Give your coding agent a realistic task, test keyboard and recovery paths, then verify the outcome after reload. Includes a Playwright regression test example.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="End-to-end UI testing with a coding agent | Skydive">
+  <meta name="twitter:description" content="Give your coding agent a realistic task, test keyboard and recovery paths, then verify the outcome after reload. Includes a Playwright regression test example.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"End-to-end UI testing with a coding agent","item":"https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/","name":"End-to-end UI testing with a coding agent","headline":"How do you run an end-to-end UI test with an AI agent?","description":"Give your coding agent a realistic task, test keyboard and recovery paths, then verify the outcome after reload. Includes a Playwright regression test example.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/end-to-end-ui-testing/","articleSection":"Test a workflow end to end","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Test a workflow end to end</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you run an end-to-end UI test with an AI agent?</h1>
+  <p class="lead">Give the agent a goal and a safe starting point. Let it find the controls, complete the task and verify the result after reopening the screen. Check a similar item too, so a change to the wrong record cannot pass.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#setup">What makes a useful test task?</a>
+    <a href="#exercise">Which paths should the agent exercise?</a>
+    <a href="#assertions">What proves that the right draft changed?</a>
+    <a href="#fix">How do I verify a fix?</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="setup">
+    <h2><a href="#setup">What makes a useful test task?</a></h2>
+    <p>In a disposable local demo, create two drafts named Atlas. Make one due Friday and the other due Monday. Ask the agent to rename Friday’s draft to “May report” and keep both unpublished. Avoid giving click-by-click directions on the first attempt.</p>
+    <p>Record the starting screen, role, window size, expected change and things that must stay unchanged. For a live send, purchase or deletion, choose a test environment or stop at a clearly defined review step.</p>
+  </section>
+  <section id="exercise">
+    <h2><a href="#exercise">Which paths should the agent exercise?</a></h2>
+    <p>Start with the visible UI. Count detours, repeated searches and any hints the agent needs. Repeat the important steps with the keyboard and at a narrow width. In a separate run, simulate an invalid title or a failed save and check that the draft survives.</p>
+    <p>A rendered web scan can suggest where to look. Skydive’s optional Chromium scanner loads the pages you name without scripting clicks or submissions. A clean scan still leaves the save and recovery paths untested.</p>
+  </section>
+  <section id="assertions">
+    <h2><a href="#assertions">What proves that the right draft changed?</a></h2>
+    <p>After saving, reload the list. Check the Friday title, its draft status and the Monday row. Here is a Playwright assertion example for a test that has already edited the Friday draft and returned to the list. Adapt the row labels to your fixture.</p>
+    <pre><code>await page.reload()
+const rows = page.getByRole('row')
+const friday = rows.filter({ hasText: 'Friday' })
+const monday = rows.filter({ hasText: 'Monday' })
+await expect(friday).toContainText('May report')
+await expect(friday).toContainText('Draft')
+await expect(monday).toContainText('Atlas')
+await expect(monday).toContainText('Draft')</code></pre>
+    <p>Keep both the original prompt and the regression test. The first checks whether someone can discover the route. The second verifies the same expected result on future builds.</p>
+  </section>
+  <section id="fix">
+    <h2><a href="#fix">How do I verify a fix?</a></h2>
+    <p>Reproduce the failure before changing the component. After the edit, restore the fixture, repeat the original goal and test a nearby flow that uses the same component. State where the test ran and name any mocked integrations. Label browser automation and direct Skydive use separately.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive in the local demo. Rename the Atlas draft due Friday to May report and leave it unpublished. Reopen the list and show that Monday’s draft is unchanged. Report the test method, retries and anything you could not verify.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/testing.md">Read the complete testing guide and scanner instructions <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../ui-design-for-ai-agents/">How to design a UI for AI agents and people <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../ui-ux-audit-scoreboard/">How to score a UI/UX audit with Skydive <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

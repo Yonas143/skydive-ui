@@ -14,7 +14,7 @@ menu.addEventListener('click', () => {
   if (opening) nav.querySelector('a').focus({preventScroll:true});
 });
 document.addEventListener('click', e => {
-  if(!menu.contains(e.target) && nav.classList.contains('open')) toggleMenu(false);
+  if(!menu.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a')) && nav.classList.contains('open')) toggleMenu(false);
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && nav.classList.contains('open')) {
@@ -24,11 +24,10 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => {
   if(!menu.contains(e.target) && !nav.contains(e.target)) toggleMenu(false);
 });
-matchMedia('(min-width:811px)').addEventListener('change', () => toggleMenu(false));
+matchMedia('(min-width:951px)').addEventListener('change', () => toggleMenu(false));
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
-const sky = $('.opening'), track = $('.art-track');
 const motion = $('#motion');
 let paused = reduce.matches;
 function setMotion(value) {
@@ -42,17 +41,6 @@ function setMotion(value) {
 setMotion(paused);
 reduce.addEventListener('change', e => setMotion(e.matches));
 motion.onclick = () => setMotion(!paused);
-function move(x=0,y=0){
-  track.style.setProperty('--mx',x*18+'px');
-  track.style.setProperty('--my',y*16+'px');
-  track.style.setProperty('--tilt',x*4+'deg');
-}
-sky.addEventListener('pointermove', e=>{
-  if(paused || e.pointerType==='touch')return;
-  const box=sky.getBoundingClientRect();
-  move(e.clientX/box.width*2-1,(e.clientY-box.top)/box.height*2-1);
-});
-sky.addEventListener('pointerleave',()=>move());
 if('IntersectionObserver' in window){
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -100,3 +88,39 @@ $$('[data-copy]').forEach(b=>b.onclick=async()=>{
     $('#copied').textContent='Text selected. Copy with your keyboard or device menu.';
   }
 });
+
+const resources = $('.resources');
+function closeOutside(event) {
+  if (!resources.contains(event.target) || event.target.closest('a')) resources.open=false;
+}
+document.addEventListener('click', closeOutside);
+document.addEventListener('focusin', closeOutside);
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape' && resources.open) {
+    resources.open=false;
+    if(!nav.classList.contains('open') && !menu.offsetWidth) resources.querySelector('summary').focus();
+  }
+});
+const query=$('#query');
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const topics=$$('.checks article').map(article=>({
+  article, checks:[...article.querySelectorAll('li')].map(li=>({
+    li, terms:normalize([article.querySelector('h3').textContent,li.dataset.check,li.textContent,li.dataset.terms].join(' '))
+  }))
+}));
+function filterChecks(){
+  const words=normalize(query.value).split(' ');
+  let total=0;
+  for(const {article,checks} of topics){
+    for(const {li,terms} of checks){
+      li.hidden=!words.every(word=>terms.includes(word));
+      if(!li.hidden)total++;
+    }
+    article.hidden=checks.every(({li})=>li.hidden);
+  }
+  $('#count').textContent=query.value?total+' matching check'+(total===1?'':'s'):'';
+  $('.no-match').hidden=total>0;
+}
+query.addEventListener('input',filterChecks);
+$('.no-match button').onclick=()=>{query.value='';filterChecks();query.focus()};
+window.addEventListener('pageshow',filterChecks);

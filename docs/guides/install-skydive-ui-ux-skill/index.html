@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Skydive for Codex, Claude Code or Cursor | Skydive</title>
+  <meta name="description" content="Set up the Skydive UI/UX skill with NPX or a ZIP file. Choose a global or project installation, check the folder and run your first review.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="Install Skydive for Codex, Claude Code or Cursor | Skydive">
+  <meta property="og:description" content="Set up the Skydive UI/UX skill with NPX or a ZIP file. Choose a global or project installation, check the folder and run your first review.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Skydive for Codex, Claude Code or Cursor | Skydive">
+  <meta name="twitter:description" content="Set up the Skydive UI/UX skill with NPX or a ZIP file. Choose a global or project installation, check the folder and run your first review.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"Install Skydive for Codex, Claude Code or Cursor","item":"https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/","name":"Install Skydive for Codex, Claude Code or Cursor","headline":"How do you install the Skydive UI/UX skill?","description":"Set up the Skydive UI/UX skill with NPX or a ZIP file. Choose a global or project installation, check the folder and run your first review.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/install-skydive-ui-ux-skill/","articleSection":"Install the UI/UX skill","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Install the UI/UX skill</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you install the Skydive UI/UX skill?</h1>
+  <p class="lead">Choose your coding agent, run its NPX command and start a fresh session. Ask the agent to use Skydive to review one real task. You can also download the skill folder as a ZIP.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#when">When should I use Skydive?</a>
+    <a href="#npx">Which NPX command do I run?</a>
+    <a href="#zip">Can I install from a ZIP instead?</a>
+    <a href="#verify">How do I know it worked?</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="when">
+    <h2><a href="#when">When should I use Skydive?</a></h2>
+    <p>Use this independent skill when a screen looks finished but you need to know if people or computer-use agents can finish a task. It gives your coding agent design guidance, end-to-end test steps and a 32-check scoreboard. The agent needs a running preview or device to verify interactions.</p>
+    <p>Installing the skill adds review instructions and scripts. OpenAI’s Skydive desktop feature is separate. Your agent keeps its existing permissions.</p>
+  </section>
+  <section id="npx">
+    <h2><a href="#npx">Which NPX command do I run?</a></h2>
+    <p>Use Node.js 18.3 or later, npm with NPX and Git. Pick one command below. The installer fetches the versioned release from GitHub. By default it installs in your home directory, so you can use the skill across projects.</p>
+    <p>To install for one project, run the command in the project root with --project added. Use --all in place of an agent option for all three folders. Append --dry-run to preview destinations without copying the skill.</p>
+    <h3>Codex or shared agent skills</h3><pre><code>npx -y github:Yonas143/skydive-ui#v1.0.0</code></pre>
+<h3>Claude Code</h3><pre><code>npx -y github:Yonas143/skydive-ui#v1.0.0 --agent claude</code></pre>
+<h3>Cursor</h3><pre><code>npx -y github:Yonas143/skydive-ui#v1.0.0 --agent cursor</code></pre>
+  </section>
+  <section id="zip">
+    <h2><a href="#zip">Can I install from a ZIP instead?</a></h2>
+    <p>Download the ZIP and extract the skydive folder, keeping the scripts, assets and references together. Move the folder into your agent’s skills directory. Check the final path for your agent below. For a project installation, replace ~ with the project root.</p>
+    <pre><code>~/.agents/skills/skydive/SKILL.md
+~/.claude/skills/skydive/SKILL.md
+~/.cursor/skills/skydive/SKILL.md</code></pre>
+    <a class="line" href="https://yonas143.github.io/skydive-ui/downloads/skydive.zip">Download the Skydive skill ZIP <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <p>The first path is for Codex, the second for Claude Code and the third for Cursor. The instructions are readable without Node. Running the bundled scripts requires Node.</p>
+  </section>
+  <section id="verify">
+    <h2><a href="#verify">How do I know it worked?</a></h2>
+    <p>Start a new session and ask for a blank Skydive scoreboard. Open the HTML report. Look for eight areas, 32 untested checks and an empty score. Then try the prompt below in a project with a running demo.</p>
+    <p>If the agent cannot find the skill, check the directory and look for an extra nested skydive folder. If the installer reports different existing files, review and preserve your changes before moving that copy aside and retrying.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to review the demo checkout on desktop and a narrow screen. Find where I can change a delivery note. Stop at order review, keep the code unchanged and show me the top three issues with evidence.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui#quick-start">Read the installation instructions on GitHub <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../end-to-end-ui-testing/">End-to-end UI testing with a coding agent <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../ui-ux-audit-scoreboard/">How to score a UI/UX audit with Skydive <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

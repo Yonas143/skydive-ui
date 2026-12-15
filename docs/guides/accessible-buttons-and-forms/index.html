@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible buttons and form labels checklist | Skydive</title>
+  <meta name="description" content="Name icon buttons, associate labels with inputs and test form errors. See how to make a clear-search control usable by keyboard and by name.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="Accessible buttons and form labels checklist | Skydive">
+  <meta property="og:description" content="Name icon buttons, associate labels with inputs and test form errors. See how to make a clear-search control usable by keyboard and by name.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Accessible buttons and form labels checklist | Skydive">
+  <meta name="twitter:description" content="Name icon buttons, associate labels with inputs and test form errors. See how to make a clear-search control usable by keyboard and by name.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"Accessible buttons and form labels checklist","item":"https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/","name":"Accessible buttons and form labels checklist","headline":"How do you label buttons and form fields?","description":"Name icon buttons, associate labels with inputs and test form errors. See how to make a clear-search control usable by keyboard and by name.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/accessible-buttons-and-forms/","articleSection":"Controls & forms","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Controls &amp; forms</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you label buttons and form fields?</h1>
+  <p class="lead">Name buttons for the action they perform, keep field labels visible after entry and connect each label to its control. Verify that a person using the keyboard can reach, identify and operate every control.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#example">What does the × beside a search field do?</a>
+    <a href="#E1">E1 · Action names</a>
+    <a href="#E2">E2 · Field labels</a>
+    <a href="#E3">E3 · Correction &amp; retry</a>
+    <a href="#E4">E4 · Input alternatives</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="example">
+    <h2><a href="#example">What does the × beside a search field do?</a></h2>
+    <p>A small × appears when a visitor types a query. It could close the search panel, remove a filter or erase the text. Give the button a specific name such as “Clear search”. Show the words when the meaning is unclear.</p>
+    <pre><code>&lt;label for=&quot;customer&quot;&gt;Customer&lt;/label&gt;
+&lt;input id=&quot;customer&quot; type=&quot;search&quot;&gt;
+&lt;button type=&quot;button&quot; aria-label=&quot;Clear search&quot;&gt;
+  &lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+    <p>This markup supplies the names. Connect the button to the app’s query reset, return focus to the input when the button disappears and verify that unrelated filters stay active.</p>
+  </section>
+  <section id="E1">
+    <h2><a href="#E1"><span class="id">E1</span> Action names</a></h2>
+    <p>Give controls clear, speakable names that include their visible words. Give icon buttons an accessible name and make unfamiliar actions visible as text.</p>
+    <p class="test"><strong>Try it</strong> Compare the visible label with the platform name. Find each control by role and name, including controls that appear after typing.</p>
+  </section>
+  <section id="E2">
+    <h2><a href="#E2"><span class="id">E2</span> Field labels</a></h2>
+    <p>Keep labels visible after entry. Show units, constraints and required choices near the field. Provide programmatic associations and appropriate input types.</p>
+    <p class="test"><strong>Try it</strong> Fill representative fields. Check that you can still identify the meaning of each value and that its name matches the visible label.</p>
+  </section>
+  <section id="E3">
+    <h2><a href="#E3"><span class="id">E3</span> Correction &amp; retry</a></h2>
+    <p>Describe errors beside their fields, identify the first problem and preserve valid input. Explain how to proceed when an action is unavailable.</p>
+    <p class="test"><strong>Try it</strong> Submit safe invalid data in a test environment. Check the error, focus, retained values and successful correction.</p>
+  </section>
+  <section id="E4">
+    <h2><a href="#E4"><span class="id">E4</span> Input alternatives</a></h2>
+    <p>Allow typing, paste and autofill where appropriate. Provide an accessible alternative to custom gestures, dragging and hover-only interactions.</p>
+    <p class="test"><strong>Try it</strong> Complete the same step without precise pointing. Check conventional input behavior or the equivalent platform command.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to find the customer search by label. Enter Pine, select Draft and clear only the search using the keyboard. Check the remaining filter, matches and focus location.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md">Read Skydive’s UI design guidelines <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../keyboard-navigation-and-focus/">Keyboard navigation and dialog focus checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../navigation-and-search-ux/">Navigation, search and filter UX checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

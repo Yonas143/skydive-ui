@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to score a UI/UX audit with Skydive | Skydive</title>
+  <meta name="description" content="Calculate a UI/UX score from passes, friction and failures. See how coverage and blockers change the meaning of a score, then export an offline report.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="How to score a UI/UX audit with Skydive | Skydive">
+  <meta property="og:description" content="Calculate a UI/UX score from passes, friction and failures. See how coverage and blockers change the meaning of a score, then export an offline report.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to score a UI/UX audit with Skydive | Skydive">
+  <meta name="twitter:description" content="Calculate a UI/UX score from passes, friction and failures. See how coverage and blockers change the meaning of a score, then export an offline report.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"How to score a UI/UX audit with Skydive","item":"https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/","name":"How to score a UI/UX audit with Skydive","headline":"How do you score a UI/UX audit?","description":"Calculate a UI/UX score from passes, friction and failures. See how coverage and blockers change the meaning of a score, then export an offline report.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/ui-ux-audit-scoreboard/","articleSection":"Score a UI/UX audit","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Score a UI/UX audit</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you score a UI/UX audit?</h1>
+  <p class="lead">Skydive gives one point for a pass, half a point for friction and zero for a failure. Divide the points by the number of reviewed checks, multiply by 100 and round once. Always show coverage and blockers alongside the score.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#evidence">What counts as reviewed?</a>
+    <a href="#example">What does 79 out of 100 mean?</a>
+    <a href="#report">How do I create an offline report?</a>
+    <a href="#retest">How do I compare two reviews?</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="evidence">
+    <h2><a href="#evidence">What counts as reviewed?</a></h2>
+    <p>Choose the task, screens, role, devices and inputs before testing. For each check, record the worst result you verified in that sample. A pass needs evidence. Friction means a person got there after a detour or uncertainty. A failure means the check broke down.</p>
+    <p>Leave a check untested when you lack access or evidence. It still counts toward the coverage target. Exclude a check as inapplicable only when it falls outside the stated task, and record why.</p>
+  </section>
+  <section id="example">
+    <h2><a href="#example">What does 79 out of 100 mean?</a></h2>
+    <p>In the fictional Atlas invoice review, 17 checks pass, four show friction and three fail. That gives 19 points across 24 reviewed checks. The example excludes one check and leaves seven untested, so coverage is 24 of 31 applicable checks.</p>
+    <pre><code>(17 + 4 × 0.5 + 3 × 0) ÷ 24 × 100 ≈ 79</code></pre>
+    <a class="line" href="https://yonas143.github.io/skydive-ui/scoreboard.html">Inspect the Atlas example scoreboard <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <p>One failure blocks keyboard users from reaching Save draft. Fix that before polishing the spacing. The score describes this sample of checks. It cannot predict an agent’s success rate or certify accessibility.</p>
+  </section>
+  <section id="report">
+    <h2><a href="#report">How do I create an offline report?</a></h2>
+    <p>Open the blank scoreboard. Expand a check, choose Record result and describe what you observed. Add a fix and a retest for each issue. Use Export before closing the tab to keep a new HTML or JSON copy. Edits stay in memory until you export.</p>
+    <a class="line" href="https://yonas143.github.io/skydive-ui/blank.html">Open a blank UI/UX scoreboard <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <p>If you already have a completed review.json file, run this command from its folder. The example uses a user-level Codex installation and a fresh output filename. The renderer expects a scored review with evidence. Raw scanner results need human or agent review first.</p>
+    <h3>Render a saved review</h3><pre><code>node &quot;$HOME/.agents/skills/skydive/scripts/score.cjs&quot; review.json --html scoreboard.html</code></pre>
+  </section>
+  <section id="retest">
+    <h2><a href="#retest">How do I compare two reviews?</a></h2>
+    <p>Keep the original report and repeat the same task, conditions and check IDs after the fix. Compare the same reviewed set in both reports. List newly tested checks separately so wider coverage does not hide a regression.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to score the invoice editor. Report each keyboard blocker, show reviewed and applicable counts, and explain the evidence for each failure. Export a separate report after the retest.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/scoreboard.md">Read the scoring rules and review JSON example <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../keyboard-navigation-and-focus/">Keyboard navigation and dialog focus checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../end-to-end-ui-testing/">End-to-end UI testing with a coding agent <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>

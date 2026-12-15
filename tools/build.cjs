@@ -16,3 +16,7 @@ const marker=/<!--SCORE-->[\s\S]*?<!--END-SCORE-->/;
 if(!marker.test(index))throw Error('Missing score block');
 save("index.html",index.replace(marker,'<!--SCORE-->\n'+summary+'\n'+rows+'\n<!--END-SCORE-->'));
 save("media/audit-static.svg", read("media/audit.svg").replace(/@media \(prefers-reduced-motion:no-preference\)[\s\S]*?<\/style>/,"</style>"));
+
+const guides = require('./guides.cjs');
+require('./cards.cjs')(guides);
+require('./discovery.cjs')(guides);

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive layout and spacing checklist | Skydive</title>
+  <meta name="description" content="Check a responsive page for clipped actions, crowded tap targets and layout shifts. Try a narrow checkout with a sticky footer and an on-screen keyboard.">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/">
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/index.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skydive">
+  <meta property="og:title" content="Responsive layout and spacing checklist | Skydive">
+  <meta property="og:description" content="Check a responsive page for clipped actions, crowded tap targets and layout shifts. Try a narrow checkout with a sticky footer and an on-screen keyboard.">
+  <meta property="og:url" content="https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Responsive layout and spacing checklist | Skydive">
+  <meta name="twitter:description" content="Check a responsive page for clipped actions, crowded tap targets and layout shifts. Try a narrow checkout with a sticky footer and an on-screen keyboard.">
+  <meta name="twitter:image" content="https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg">
+  <link rel="icon" href="../../media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../guides.css">
+  <script src="../guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skydive","item":"https://yonas143.github.io/skydive-ui/"},{"@type":"ListItem","position":2,"name":"UI/UX guides","item":"https://yonas143.github.io/skydive-ui/guides/"},{"@type":"ListItem","position":3,"name":"Responsive layout and spacing checklist","item":"https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/"}]},{"@type":"Article","url":"https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/","name":"Responsive layout and spacing checklist","headline":"How do you test a responsive layout?","description":"Check a responsive page for clipped actions, crowded tap targets and layout shifts. Try a narrow checkout with a sticky footer and an on-screen keyboard.","image":"https://yonas143.github.io/skydive-ui/media/skydive-ui-ux-skill.jpg","inLanguage":"en","mainEntityOfPage":"https://yonas143.github.io/skydive-ui/guides/responsive-layout-and-spacing/","articleSection":"Layout & spacing","isPartOf":{"@id":"https://yonas143.github.io/skydive-ui/guides/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../../" class="brand" aria-label="Skydive home"><svg viewBox="0 0 40 32" width="36" height="32" aria-hidden="true"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></svg>Skydive</a>
+  <nav aria-label="Main"><a href="../../#checks">Explore checks</a><a href="../">Guides</a><a href="../../scoreboard.html">Scoreboard</a></nav>
+  <div class="actions"><a href="https://github.com/Yonas143/skydive-ui">GitHub</a><a href="../../#install" class="install">Install</a></div>
+</header>
+<main id="main">
+<article>
+  <div class="crumbs">
+    <nav aria-label="Breadcrumb"><a href="../">Guides</a><span aria-hidden="true">/</span>Layout &amp; spacing</nav>
+    <div class="formats"><a class="md" type="text/markdown" href="./index.md">View Markdown <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" hidden>Copy Markdown</button><span role="status"></span></div>
+  </div>
+  <h1>How do you test a responsive layout?</h1>
+  <p class="lead">Repeat one task at wide and narrow widths, then resize while content loads. Check whether the final field, its error message and the action you need stay within reach. Measure the full clickable area of small icons.</p>
+  <div class="columns">
+  <nav class="toc" aria-label="In this guide">
+    <strong>In this guide</strong>
+    <a href="#example">Can you reach the last field on a phone?</a>
+    <a href="#C1">C1 · Alignment</a>
+    <a href="#C2">C2 · Responsive layout</a>
+    <a href="#C3">C3 · Target spacing</a>
+    <a href="#C4">C4 · Obstruction &amp; motion</a>
+    <a href="#prompt">Agent prompt</a>
+  </nav>
+  <div class="body">
+  <section id="example">
+    <h2><a href="#example">Can you reach the last field on a phone?</a></h2>
+    <p>A checkout looks fine in a narrow browser screenshot. On a phone, focusing “Delivery note” opens the keyboard. A sticky order summary now hides the final line and the validation message.</p>
+    <p>Make room for the summary in the scrolling region or let the summary scroll with the form. With the keyboard open on a real device or simulator, enter a long note and correct an error. Stop at review. Record a narrow desktop window as a separate test.</p>
+  </section>
+  <section id="C1">
+    <h2><a href="#C1"><span class="id">C1</span> Alignment</a></h2>
+    <p>Align headings, fields, rows and actions to common edges. Use a small spacing scale. Keep repeated card dimensions predictable without hiding content.</p>
+    <p class="test"><strong>Try it</strong> Compare two adjacent groups and a repeated row. Check gutters, baselines, label-to-control spacing and accidental gaps.</p>
+  </section>
+  <section id="C2">
+    <h2><a href="#C2"><span class="id">C2</span> Responsive layout</a></h2>
+    <p>Reflow around the content. Let toolbars wrap or expose an obvious overflow menu. Preserve the main task when a sidebar collapses.</p>
+    <p class="test"><strong>Try it</strong> Compare wide and narrow windows. Look for page-wide sideways scrolling, cut-off labels, unreachable columns and missing actions.</p>
+  </section>
+  <section id="C3">
+    <h2><a href="#C3"><span class="id">C3</span> Target spacing</a></h2>
+    <p>Give frequent controls an adequate hit area and space from competing actions. Enlarge the hit area around a small icon without distorting it.</p>
+    <p class="test"><strong>Try it</strong> Inspect the clickable rectangle and neighboring targets. Check the whole label, spacing and exceptions before flagging a size issue.</p>
+  </section>
+  <section id="C4">
+    <h2><a href="#C4"><span class="id">C4</span> Obstruction &amp; motion</a></h2>
+    <p>Keep actions stable as data arrives. Reserve space for images and banners. Avoid covering controls with sticky UI, floating tools or the on-screen keyboard.</p>
+    <p class="test"><strong>Try it</strong> Scroll and resize during a delayed load. Check the last field and action, reduced motion and whether a target moves under the pointer.</p>
+  </section>
+  <section id="prompt" class="prompt">
+    <h2>Try this prompt</h2>
+    <blockquote>Use Skydive to compare the checkout at 1440 and 390 pixels. Try a long address and delayed product images. Show which controls move or disappear. Stop before placing an order.</blockquote>
+    <a href="../../#install">Install Skydive <span><svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  </section>
+  <a class="line" href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md">Read Skydive’s UI design guidelines <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <section class="related">
+    <h2>Related guides</h2>
+    <a class="line" href="../typography-and-color-contrast/">UI typography and color contrast checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="line" href="../accessible-buttons-and-forms/">Accessible buttons and form labels checklist <svg class="arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </section>
+  </div>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="../../">Skydive home</a>
+  <a href="../">All guides</a>
+  <a href="../../#checks">Explore checks</a>
+  <a href="../../scoreboard.html">Scoreboard</a>
+  <a href="https://github.com/Yonas143/skydive-ui">GitHub</a>
+  <a href="../../llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>
