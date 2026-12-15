@@ -1,0 +1,130 @@
+{
+  "project": "Atlas · Example review",
+  "scope": "Illustrative review of a fictional invoice app. Find a customer, edit a draft and recover from a failed save.",
+  "date": "2026-12-15",
+  "method": "Illustrative data only. The scenarios describe simulated keyboard and pointer use at 390 and 1440 px. No real product or AI agent was tested.",
+  "checks": {
+    "A1": {
+      "status": "pass",
+      "evidence": "The list shows Invoices and the active workspace, North Studio. The editor repeats the selected draft number."
+    },
+    "A2": {
+      "status": "pass",
+      "evidence": "Save draft is the only filled button in the editor. Cancel is a separate text action."
+    },
+    "A3": {
+      "status": "pass",
+      "evidence": "A divider separates each customer's invoices. The invoice number, due date, amount and Edit action share a row."
+    },
+    "A4": {
+      "status": "friction",
+      "evidence": "The desktop list calls the action Edit. The same action on a phone is called Revise. Both open the draft editor.",
+      "source": "Invoices · Row actions",
+      "fix": "Use Edit on both layouts and include the invoice number in the accessible name.",
+      "retest": "Find draft 1042 at both widths. Check that the action uses the same words and opens the same editor."
+    },
+    "B1": {
+      "status": "pass",
+      "evidence": "Customer names lead each group. Amounts line up by decimal point with the currency visible in the column heading."
+    },
+    "B2": {
+      "status": "pass",
+      "evidence": "The sample list uses dark gray text (#555555) on white for secondary dates, giving about 7.46 to 1 contrast."
+    },
+    "B3": {
+      "status": "friction",
+      "evidence": "Amber and green dots are the only status cues on narrow invoice cards. Opening a card reveals the words Draft or Paid.",
+      "source": "Invoices · Narrow layout",
+      "fix": "Keep a short text label beside each status dot, even when the amount moves to a second line.",
+      "retest": "At 390 px, distinguish Draft from Paid in grayscale without opening either card."
+    },
+    "C1": {
+      "status": "pass",
+      "evidence": "The page heading, search field and first customer name share a left edge. Totals and currency labels align on the right."
+    },
+    "C2": {
+      "status": "pass",
+      "evidence": "At 390 px the invoice table becomes a stack of cards. The amount and Edit menu stay in view without horizontal scrolling."
+    },
+    "D1": {
+      "status": "pass",
+      "evidence": "Invoices appears in the desktop sidebar and in the mobile menu. Both routes open the same list."
+    },
+    "D2": {
+      "status": "pass",
+      "evidence": "Searching for Pine Studio and selecting Draft narrows the list to invoice 1042. The query and filter remain visible."
+    },
+    "D3": {
+      "status": "pass",
+      "evidence": "Reset all removes the customer query and Draft filter. Reopening the list restores all invoices."
+    },
+    "D4": {
+      "status": "friction",
+      "evidence": "Returning from an invoice keeps the filter but jumps to the first row. Editing the next draft takes another scroll through 28 items.",
+      "source": "Invoices · Return from detail",
+      "fix": "Restore the previous scroll position and focused invoice when returning from the detail view.",
+      "retest": "Open invoice 1042 near the end of the list and go back. Its neighboring draft should be visible without scrolling."
+    },
+    "E1": {
+      "status": "fail",
+      "evidence": "The × button beside the customer query has no accessible name. A request for Clear search cannot identify it by role and name.",
+      "source": "Invoices · Customer search",
+      "fix": "Name the button “Clear search” and keep it inside the customer search group.",
+      "retest": "Filter by Draft and type Pine. Activate Clear search by name. Only the query should clear and Draft should stay selected."
+    },
+    "E2": {
+      "status": "pass",
+      "evidence": "Customer, Due date and Amount (USD) stay visible above populated fields. Each label identifies its input."
+    },
+    "E3": {
+      "status": "pass",
+      "evidence": "An invalid due date shows the earliest allowed date beside the field. Correcting the date preserves the amount and memo."
+    },
+    "F1": {
+      "status": "pass",
+      "evidence": "On the invoice list, the focused link, search field and row actions have an outline distinct from the selected filter."
+    },
+    "F3": {
+      "status": "fail",
+      "blocker": true,
+      "evidence": "Opening Edit invoice leaves focus on the list behind the dialog. Tab skips the form, blocking keyboard access to Save draft.",
+      "source": "Invoices · Edit invoice dialog",
+      "fix": "Move focus into the named dialog on open, keep background controls out of the tab order and restore focus to Edit on dismissal.",
+      "retest": "Open draft 1042 with Enter. Cycle through the form with Tab and Shift+Tab. Confirm Save draft is reachable, then press Escape and verify focus returns to Edit."
+    },
+    "F4": {
+      "status": "fail",
+      "evidence": "Draft is visibly selected, but the status buttons expose no pressed state. An accessibility tool cannot tell which filter is active.",
+      "source": "Invoices · Status filters",
+      "fix": "Derive the selected style and aria-pressed from the same filter value.",
+      "retest": "Switch from All to Draft to Paid. Only the visible selection should report pressed at each step."
+    },
+    "G2": {
+      "status": "pass",
+      "evidence": "A search with no matches names the active customer query and offers Reset all. The full invoice list reappears after reset."
+    },
+    "G3": {
+      "status": "pass",
+      "evidence": "Using the pointer to save a new due date on draft 1042 updates the list. Reopening the draft shows the same date and Draft status."
+    },
+    "G4": {
+      "status": "friction",
+      "evidence": "A failed save preserves the new date. The form says “Something went wrong” and gives no retry instruction. Pressing Save draft again works once the connection returns.",
+      "source": "Edit invoice · Save error",
+      "fix": "When the server confirms no change, say “Draft not saved. Your edits are still here.” Show a Retry action beside the message.",
+      "retest": "Simulate a rejected save, restore the connection and retry. Verify that the new date is retained and only one update is recorded."
+    },
+    "H1": {
+      "status": "pass",
+      "evidence": "“Find Pine Studio’s draft” maps to visible Invoices, Search customers and Draft controls. No field IDs or position hints are needed."
+    },
+    "H2": {
+      "status": "pass",
+      "evidence": "Two Pine Studio drafts show distinct numbers and due dates. The editor repeats 1042 and saving it leaves draft 1043 unchanged."
+    },
+    "H4": {
+      "status": "na",
+      "evidence": "The example covers reversible draft edits only. Sending invoices, collecting payment and deleting records are outside this flow."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "skydive-ui-skill",
+  "version": "1.0.0",
+  "description": "Install the Skydive UI review skill for AI coding agents. Test visible workflows, spot blockers and build an interactive 32-check scoreboard.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yonas143/skydive-ui.git"
+  },
+  "bugs": "https://github.com/Yonas143/skydive-ui/issues",
+  "keywords": [
+    "agent-skills",
+    "ui",
+    "ux",
+    "accessibility",
+    "codex",
+    "claude-code",
+    "cursor",
+    "skydive"
+  ],
+  "bin": {
+    "skydive-ui": "bin/skydive-ui.cjs"
+  },
+  "files": [
+    "bin/skydive-ui.cjs",
+    "skills/skydive/"
+  ],
+  "engines": {
+    "node": ">=18.3.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.cjs"
+  },
+  "homepage": "https://yonas143.github.io/skydive-ui/"
+}

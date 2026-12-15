@@ -1,0 +1,18 @@
+const { readFileSync, writeFileSync } = require("node:fs");
+const path = require("node:path");
+const { areas, validate, score, render } = require("../skills/skydive/scripts/score.cjs");
+const docs = path.resolve(__dirname,"../docs");
+const read = name=>readFileSync(path.join(docs,name),"utf8");
+const save = (name,value)=>writeFileSync(path.join(docs,name),value);
+const review = validate(areas,JSON.parse(read("example.json")));
+const { total:t,groups } = score(areas, review);
+save("scoreboard.html",render(review));
+save("blank.html",render({project:"New review",scope:"Choose the screens and tasks to evaluate.",method:"Set the test method and devices.",date:review.date,checks:{}}));
+const escape = s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const summary = '<div class="topscore"><strong>'+t.score+'<small> / 100</small></strong><span>'+t.tested+' of '+t.applicable+' checks reviewed<br><b>'+t.blockers+' blocker'+(t.blockers===1?'':'s')+'</b></span></div>';
+const rows = groups.map(g=>'<div class="chart"><span>'+escape(g.name)+' <small>'+g.tested+'/'+g.applicable+'</small></span><div class="bar"><i class="'+(g.score<50?'low':'')+'" style="--n:'+(g.score||0)+'%"></i></div><b>'+(g.score??'—')+'</b></div>').join('\n');
+const index=read("index.html");
+const marker=/<!--SCORE-->[\s\S]*?<!--END-SCORE-->/;
+if(!marker.test(index))throw Error('Missing score block');
+save("index.html",index.replace(marker,'<!--SCORE-->\n'+summary+'\n'+rows+'\n<!--END-SCORE-->'));
+save("media/audit-static.svg", read("media/audit.svg").replace(/@media \(prefers-reduced-motion:no-preference\)[\s\S]*?<\/style>/,"</style>"));

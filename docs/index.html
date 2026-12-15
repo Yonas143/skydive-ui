@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skydive — UI reviews for AI agents</title>
+  <meta name="description" content="Give your coding agent 32 practical UI checks, real task tests and an editable scoreboard. Install Skydive with NPX for Codex, Claude Code or Cursor, or grab the skill ZIP.">
+  <meta name="theme-color" content="#f5f4fb">
+  <link rel="canonical" href="https://yonas143.github.io/skydive-ui/">
+  <meta property="og:title" content="Skydive — UI reviews for AI agents">
+  <meta property="og:description" content="Find out where people get stuck. Test real tasks, fix the code and score the results.">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/social.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./media/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./media/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 32"><path fill="currentColor" d="M0 0 20 9 40 0 35.8 9.7 20 17 4.2 9.7Z M5.8 15.8 20 22l14.2-6.2-4.4 10.1L20 30.7l-9.8-4.8Z"/></symbol>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="se" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19h14V5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.19.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="asterisk" viewBox="0 0 40 40"><path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28m0-28.28L5.86 34.14" stroke-width="6.6" stroke="currentColor"/></symbol>
+</svg>
+<div class="opening" id="top">
+  <div class="sky" aria-hidden="true"></div>
+  <header class="frame">
+    <a href="#top" class="brand" aria-label="Skydive home"><svg aria-hidden="true"><use href="#logo"/></svg>Skydive</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#how">How it works</a><a href="#scoreboard">Scoreboard</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <a class="git" href="https://github.com/Yonas143/skydive-ui"><svg class="ic" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a href="#install" class="pill ink compact">Get Skydive <svg aria-hidden="true" class="ic"><use href="#se"/></svg></a>
+      <button class="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+  <div id="main" class="frame hero">
+    <div class="hero-copy">
+      <div class="mono intro"><i class="status"></i>UI review skill <span class="release">v1.0.0</span></div>
+      <h1>Skydive<svg aria-hidden="true" class="star"><use href="#asterisk"/></svg></h1>
+      <p>Give your AI agent 32 UI checks to find where people get stuck, fix the code, and retest the flow.</p>
+      <div class="action-row">
+        <a class="pill ink" href="#install">Install with NPX <svg class="ic" aria-hidden="true"><use href="#se"/></svg></a>
+        <a class="pill light" href="./downloads/skydive.zip" download>Download ZIP <svg class="ic" aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="shadow"></div>
+      <div class="art-track">
+        <svg viewBox="0 0 720 720" class="orbit" fill="none">
+          <g transform="rotate(-27 360 360)">
+            <ellipse rx="385" ry="141" cx="360" cy="360"/>
+            <circle r="5" cx="131" cy="473" class="planet"/>
+            <circle r="3.5" cx="654" cy="269" class="planet"/>
+          </g>
+        </svg>
+        <div class="float"><img src="./media/cursor.png" width="1254" height="1254" alt="" fetchpriority="high"></div>
+        <svg viewBox="0 0 720 720" class="orbit front" fill="none">
+          <g transform="rotate(-27 360 360)">
+            <path d="M-25 360a385 141 0 0 0 770 0"/>
+            <circle r="5" cx="131" cy="473" class="planet"/>
+            <circle r="6" cx="683" cy="437" class="planet lime"/>
+          </g>
+        </svg>
+      </div>
+      <span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span><span class="cross c4"></span>
+    </div>
+  </div>
+  <div class="frame horizon">
+    <a class="micro" href="#how"><span class="round"><svg aria-hidden="true" class="ic"><use href="#down"/></svg></span>Scroll to explore</a>
+    <div class="compat"><span>Works with</span> Codex <i></i> Claude Code <i></i> Cursor</div>
+    <button class="micro" id="motion"><span class="round play"><i></i></span><span id="motionText">Pause motion</span></button>
+  </div>
+</div>
+<main>
+<section id="how" class="frame section">
+  <div class="section-label mono"><span>01 / How it works</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
+  <div class="heading reveal"><h2>Where do users<br>get <em>stuck?</em></h2>
+    <p>“Clear the search” sounds simple. But can someone find the right control by name, reach it with a keyboard, and tell what changed? Skydive gives your coding agent a way to test all three.</p>
+  </div>
+  <div class="walkthrough">
+    <div class="demo"><img id="demo" src="./media/audit-static.svg" alt="Illustration of a search button gaining a clear name so that it can be found and retested." loading="lazy"></div>
+    <ol class="steps">
+      <li><span>01</span><div><h3>Start with a task</h3><p>Point your agent at a project, URL or app. Describe the outcome and let it find the route through the visible UI.</p></div></li>
+      <li><span>02</span><div><h3>See what failed</h3><p>Get the failing step, its impact and a suggested fix. With source access, the agent can trace the issue to a component.</p></div></li>
+      <li><span>03</span><div><h3>Fix and replay</h3><p>Ask for a change when you’re ready. The agent repeats the task, checks nearby flows and records what still needs testing.</p></div></li>
+    </ol>
+  </div>
+  <a href="https://github.com/Yonas143/skydive-ui/blob/main/skills/skydive/references/design.md" class="line-link">Read the UI design guidelines <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+</section>
+<section class="dark" id="scoreboard">
+ <div class="frame section">
+  <div class="section-label mono"><span>02 / Scoreboard</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
+  <div class="heading reveal"><h2>One score.<br><em>All the evidence.</em></h2><p>Explore eight areas of the interface. Each check includes a guideline and a way to test it. A blocked task goes straight to the top, whatever the total score.</p></div>
+  <div class="exhibit">
+    <div class="explain">
+      <div class="mono"><i class="status"></i>Illustrative review</div>
+      <h3>Atlas invoice editor</h3>
+      <p>Try the interactive report. Open a finding, edit its result and see how the score changes. Export a copy to keep your edits.</p>
+      <a class="pill acid" href="./scoreboard.html">Open sample report <svg aria-hidden="true" class="ic"><use href="#ne"/></svg></a>
+      <a href="./blank.html" class="line-link">Start a blank review <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+    <div class="preview" aria-label="Sample review scores">
+      <!--SCORE-->
+<div class="topscore"><strong>79<small> / 100</small></strong><span>24 of 31 checks reviewed<br><b>1 blocker</b></span></div>
+<div class="chart"><span>Visual hierarchy <small>4/4</small></span><div class="bar"><i class="" style="--n:88%"></i></div><b>88</b></div>
+<div class="chart"><span>Type &amp; color <small>3/4</small></span><div class="bar"><i class="" style="--n:83%"></i></div><b>83</b></div>
+<div class="chart"><span>Layout &amp; spacing <small>2/4</small></span><div class="bar"><i class="" style="--n:100%"></i></div><b>100</b></div>
+<div class="chart"><span>Navigation &amp; search <small>4/4</small></span><div class="bar"><i class="" style="--n:88%"></i></div><b>88</b></div>
+<div class="chart"><span>Controls &amp; forms <small>3/4</small></span><div class="bar"><i class="" style="--n:67%"></i></div><b>67</b></div>
+<div class="chart"><span>Keyboard &amp; focus <small>3/4</small></span><div class="bar"><i class="low" style="--n:33%"></i></div><b>33</b></div>
+<div class="chart"><span>Feedback &amp; recovery <small>3/4</small></span><div class="bar"><i class="" style="--n:83%"></i></div><b>83</b></div>
+<div class="chart"><span>Agent navigation <small>2/3</small></span><div class="bar"><i class="" style="--n:100%"></i></div><b>100</b></div>
+<!--END-SCORE-->
+    </div>
+  </div>
+  <div class="score-note"><b>How scoring works</b><p>Pass earns 1 point, friction earns ½ and failure earns 0. Points are averaged over reviewed checks and scaled to 100. Untested checks stay visible in coverage. Every exclusion needs a reason.</p></div>
+ </div>
+</section>
+<section id="install" class="section frame">
+  <div class="section-label mono"><span>03 / Installation</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
+  <div class="heading reveal"><h2>Get <em>Skydive.</em></h2><p>Use NPX with Node.js 18.3 or newer and Git, or download the skill folder. The installer runs locally and leaves existing files untouched.</p></div>
+  <div class="installer">
+    <div>
+      <h3><span>01</span> Choose your agent</h3>
+      <div class="radios" id="agents" role="group" aria-label="Agent">
+        <button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button><button aria-pressed="false" data-agent="cursor">Cursor</button><button aria-pressed="false" data-agent="all">All three</button>
+      </div>
+      <label class="scope"><input type="checkbox" id="local">Only install in the current project</label>
+      <p class="path">Install location</p>
+      <code id="location" aria-live="polite">~/.agents/skills/skydive</code>
+    </div>
+    <div>
+      <h3><span>02</span> Run in your terminal</h3>
+      <div class="code-row command"><code id="cmd">npx -y github:Yonas143/skydive-ui#v1.0.0</code><button data-copy="cmd" aria-label="Copy install command" title="Copy install command"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg></button></div>
+      <p class="hint">Preview the destinations first by adding <code>--dry-run</code>.</p>
+      <h3><span>03</span> Start a new agent session</h3>
+      <div class="code-row prompt"><p id="prompt">Use Skydive to review the main flow in this project. Give me an interactive scoreboard and suggest three fixes. Leave the code unchanged.</p><button data-copy="prompt" aria-label="Copy agent prompt" title="Copy agent prompt"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg></button></div>
+      <p role="status" id="copied"></p>
+    </div>
+  </div>
+  <div class="manual"><h3>Prefer a direct download?</h3><p>Unzip the archive and move the <code>skydive</code> folder into your agent’s <code>skills</code> directory. Check that <code>SKILL.md</code> sits directly inside <code>skydive</code>.</p><a class="pill light" href="./downloads/skydive.zip" download>Download ZIP <svg class="ic" aria-hidden="true"><use href="#download"/></svg></a></div>
+</section>
+<section id="faq" class="frame section">
+  <div class="section-label mono"><span>04 / FAQ</span><svg class="sun" aria-hidden="true"><use href="#asterisk"/></svg></div>
+  <div class="questions">
+    <h2>Good to<br><em>know.</em></h2>
+    <div>
+      <details><summary>What am I installing?</summary><p>A set of instructions, UI guidelines, 32 checks and two local scripts for your coding agent. The installer copies them to your chosen skills folder. It has no runtime dependencies and does not change your app.</p></details>
+      <details><summary>Is this the Skydive app from OpenAI?</summary><p>This is an independent community skill. It helps you design interfaces for people, OpenAI’s Skydive and other computer-use agents. It does not install or control OpenAI’s desktop feature. A browser test cannot certify performance in Skydive.</p></details>
+      <details><summary>Can I use it on an app or a screenshot?</summary><p>Yes. Your agent can review a running web app, inspect an accessible native app or evaluate layouts from screenshots. Static images only support visual findings. Keyboard access and saved changes need a running interface.</p></details>
+      <details><summary>Do I need Playwright?</summary><p>Only the optional browser scanner requires Playwright 1.51 or newer and Chromium. Your agent can also inspect the available browser or device directly. The HTML scoreboard runs offline in a browser.</p></details>
+      <details><summary>Does Skydive upload my project?</summary><p>The installer copies files locally. The renderer has no network dependency. A browser scan loads the pages you specify and their normal resources. Your coding agent uses its own permissions and data settings. Review exported reports before sharing.</p></details>
+      <details><summary>How do I update or remove it?</summary><p>Locate the skill folder shown in the installer above. To remove it, move that folder out of the skills directory. For an update, keep your existing copy as a backup and run the installer for the new release. Start a new session to pick up the change.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="frame">
+    <div class="outro"><a href="#top" aria-label="Skydive, back to top">Skydive<svg aria-hidden="true"><use href="#asterisk"/></svg></a></div>
+    <div class="end"><span>Independent skill by <a href="https://github.com/Yonas143">Yonas143</a></span><a href="https://github.com/Yonas143/skydive-ui">GitHub ↗</a><a href="https://github.com/Yonas143/skydive-ui/releases/tag/v1.0.0">Release ↗</a><a href="./downloads/skydive.zip" download>Download ZIP ↓</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body></html>
