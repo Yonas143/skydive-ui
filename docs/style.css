@@ -1,4 +1,4 @@
-@font-face{font-family:Archivo;src:url(media/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(media/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:DM;src:url(media/sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{--ink:#100f15;--purple:#623af5;--muted:#55535d;--lilac:#ebe6fe;--lime:#dcff62;--line:#dcdce2;--pad:5.6vw;--max:1620px;scroll-behavior:smooth}
 *{box-sizing:border-box}

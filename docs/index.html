@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://yonas143.github.io/skydive-ui/">
   <meta property="og:title" content="Skydive — UI reviews for AI agents">
   <meta property="og:description" content="Find out where people get stuck. Test real tasks, fix the code and score the results.">
-  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/social.png">
+  <meta property="og:image" content="https://yonas143.github.io/skydive-ui/media/cover.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./media/mark.svg" type="image/svg+xml">
@@ -66,7 +66,12 @@
             <circle r="3.5" cx="654" cy="269" class="planet"/>
           </g>
         </svg>
-        <div class="float"><img src="./media/cursor.png" width="1254" height="1254" alt="" fetchpriority="high"></div>
+        <div class="float">
+          <picture>
+            <source type="image/avif" srcset="./media/cursor-640.avif 640w, ./media/cursor-1050.avif 1050w" sizes="(max-width:690px) 66vw, (min-width:1780px) 700px, 40vw">
+            <img src="./media/cursor-640.webp" srcset="./media/cursor-640.webp 640w, ./media/cursor-1050.webp 1050w" sizes="(max-width:690px) 66vw, (min-width:1780px) 700px, 40vw" width="1050" height="1050" alt="" fetchpriority="high">
+          </picture>
+        </div>
         <svg viewBox="0 0 720 720" class="orbit front" fill="none">
           <g transform="rotate(-27 360 360)">
             <path d="M-25 360a385 141 0 0 0 770 0"/>

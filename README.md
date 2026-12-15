@@ -1,4 +1,4 @@
-[![Skydive. Give your AI agent 32 UI checks to find where people get stuck, fix the code and retest the flow.](docs/media/social.png)](https://yonas143.github.io/skydive-ui/)
+[![Skydive. Give your AI agent 32 UI checks to find where people get stuck, fix the code and retest the flow.](docs/media/cover.jpg)](https://yonas143.github.io/skydive-ui/)
 
 # Skydive · UI reviews for AI agents
 
